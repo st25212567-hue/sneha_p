@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sneha ❤️</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+  color:white;
+  font-family:Arial, sans-serif;
+}
+
+.page{
+  overflow-y:auto;
+  position:absolute;
+  inset:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  text-align:center;
+  padding:60px 20px 120px;
+  box-sizing:border-box;
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.08);
+  filter:blur(20px);
+  transition:all 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.15);
+  z-index:-1;
+}
+
+.page.active{
+  opacity:1;
+  visibility:visible;
+  transform:scale(1);
+  filter:blur(0px);
+  z-index:5;
+}
+
+.next-btn{
+  background:linear-gradient(45deg,#ff2d75,#ff6aa9);
+  margin-top:50px;
+  background:#ff2d75;
+  color:white;
+  border:none;
+  padding:16px 40px;
+  border-radius:50px;
+  font-size:24px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.next-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 50px rgba(255,105,180,0.9);
+  letter-spacing:2px;
+}
+
+@keyframes romanticFloat {
+  0%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-12px);
+  }
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+.heart{
+  position:fixed;
+  color:pink;
+  animation:float 6s linear infinite;
+  opacity:0.7;
+  z-index:1;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(100vh) scale(0.5);
+    opacity:0;
+  }
+  50%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-100vh) scale(1.2);
+    opacity:0;
+  }
+}
+
+@keyframes rain{
+  0%{
+    transform:translateY(-100px) rotate(0deg);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.glow{
+  text-shadow:0 0 20px rgba(255,0,120,0.9);
+}
+
+.card{
+  animation:romanticFloat 5s ease-in-out infinite;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  backdrop-filter:blur(15px);
+  border-radius:30px;
+  padding:35px;
+  width:90%;
+  max-width:1000px;
+  margin-top:40px;
+  box-shadow:0 0 40px rgba(255,0,120,0.3);
+}
+
+.yes-btn{
+  background:#ff2d75;
+  padding:18px 40px;
+  border-radius:50px;
+  font-size:clamp(18px,2.5vw,28px);
+  border:none;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes-btn:hover{
+  transform:scale(1.15);
+}
+
+.no-btn{
+  background:#444;
+  padding:18px 40px;
+  border-radius:50px;
+  font-size:28px;
+  border:none;
+  color:white;
+  cursor:pointer;
+  transition:0.5s;
+}
+
+.no-btn:hover{
+  transform:translate(150px,-60px);
+}
+</style>
+</head>
+<body>
+
+<script>
+let currentPage = 0;
+
+function showPage(index){
+  const pages = document.querySelectorAll('.page');
+
+  pages.forEach((page,i)=>{
+    page.classList.remove('active');
+  });
+
+  setTimeout(()=>{
+    pages[index].classList.add('active');
+  },100);
+}
+
+function nextPage(){
+  const pages = document.querySelectorAll('.page');
+
+  pages[currentPage].classList.remove('active');
+
+  setTimeout(()=>{
+    if(currentPage < pages.length - 1){
+      currentPage++;
+      pages[currentPage].classList.add('active');
+    }
+  },900);
+}
+
+window.onload = () => {
+  const pages = document.querySelectorAll('.page');
+  if(pages.length > 0){
+    pages[0].classList.add('active');
+  }
+};
+</script>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+for(let i=0;i<40;i++){
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML='❤️';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(Math.random()*30+15)+'px';
+  heart.style.animationDuration=(Math.random()*5+4)+'s';
+  document.body.appendChild(heart);
+}
+
+function heartRain(){
+  for(let i=0;i<150;i++){
+    const rain=document.createElement('div');
+    rain.innerHTML='❤️';
+    rain.style.position='fixed';
+    rain.style.left=Math.random()*100+'vw';
+    rain.style.top='-50px';
+    rain.style.fontSize=(Math.random()*35+20)+'px';
+    rain.style.zIndex='9999';
+    rain.style.animation=`rain ${Math.random()*3+2}s linear forwards`;
+    document.body.appendChild(rain);
+
+    setTimeout(()=>{
+      rain.remove();
+    },5000);
+  }
+}
+</script>
+
+<section class="page active" style="background:linear-gradient(to bottom right,#000,#3b001f,#000)">
+<h1 class="glow" style="font-size:clamp(48px,8vw,80px);">Hey Sneha ❤️</h1>
+<p style="font-size:28px; max-width:900px; line-height:1.6; color:#ddd;">
+Sometimes a person enters your life unexpectedly... and changes everything without even trying.
+</p>
+<div style="font-size:clamp(34px,5vw,60px); margin-top:30px; animation:romanticFloat 3s ease-in-out infinite;">✨</div>
+<div style="margin-top:40px; position:relative; z-index:20;">
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+</div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#000,#111)">
+<div class="card">
+<h2 class="glow" style="font-size:60px; color:#ff66b3;">26 April 2026 🌸</h2>
+
+<p style="font-size:28px; color:#ddd; line-height:1.8;">
+We met recently... but somehow our very first conversation lasted for 3.25 hours.
+No awkward silence. No fake vibes.
+Just two souls talking like they already knew each other.
+</p>
+
+<p style="font-size:28px; color:#ddd; line-height:1.8; margin-top:30px;">
+And honestly... after everything I went through recently,
+after the heartbreak and emotional darkness,
+you became the reason I started smiling genuinely again.
+</p>
+
+<p class="glow" style="font-size:35px; color:#ff99cc; margin-top:40px;">
+“You unknowingly pulled me out of a darkness I never told anyone about.”
+</p>
+</div>
+<div style="margin-top:40px; position:relative; z-index:20;">
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+</div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom right,#000,#220022,#000)">
+<div class="card">
+<h2 class="glow" style="font-size:clamp(38px,6vw,65px); color:#ff66cc;">Tere Liye Ek Shayari ✨</h2>
+
+<p style="font-size:clamp(22px,3vw,34px); line-height:2; color:#eee; margin-top:40px;">
+✨ Teri aankhon mein jo sukoon dikhta hai,
+woh duniya ke kisi kone mein nahi...
+<br><br>
+🌸 Teri hasi ka asar kuch aisa hua mujhpar,
+ki udaasi bhi ab mere paas rukti nahi...
+<br><br>
+❤️ Tu mili toh laga zindagi dobara shuru hui hai,
+warna dil toh pehle hi toot kar chup ho chuka tha...
+<br><br>
+🌙 Aur sach kahun Sneha...
+teri baatein sirf achi nahi lagti,
+dil ko ghar jaisa sukoon deti hain...
+</p>
+</div>
+<div style="margin-top:40px; position:relative; z-index:20;">
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+</div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom right,#000,#320018,#000)">
+<div class="card">
+<h2 class="glow" style="font-size:65px; color:#ff99cc;">English Me Bhi Suno.. 🌙</h2>
+
+<p style="font-size:clamp(20px,3vw,32px); line-height:2; color:#eee; margin-top:40px;">
+“You came into my life so unexpectedly,
+yet somehow became the calm my heart was searching for.” ❤️
+<br><br>
+“After a phase where smiles felt fake and nights felt heavy,
+your presence made everything feel lighter again...” ✨
+<br><br>
+“Maybe we met recently,
+but some souls don’t take time to feel familiar.” 🌸
+<br><br>
+“Talking to you feels like peace wrapped in a person.” 💫
+</p>
+</div>
+<div style="margin-top:40px; position:relative; z-index:20;">
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+</div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom right,#000,#120033,#000)">
+<div class="card">
+<h2 class="glow" style="font-size:65px; color:#bb99ff;">Aur Suno Na... 💫</h2>
+
+<p style="font-size:32px; line-height:2; color:#eee; margin-top:40px;">
+“Yrr tu sach me mast hai... ekdum baddie vibes wali 😭❤️”
+<br><br>
+“Maza aa gaya tujhse baat karke...
+pata nahi kaise itni baatein karli maine tere saath,
+warna main toh aadhe logo ko reply tak nahi karta 😭✨”
+<br><br>
+“Aur dukh bas ek hi baat ka hai...
+ki tu itni door hai 🥹
+warna hum dono milke legit dhamaka macha dete 💥🌸”
+<br><br>
+“Sach bolu toh...
+tere saath baat karna addiction jaisa lagta hai,
+acha wala addiction.” ❤️
+</p>
+</div>
+<div style="margin-top:40px; position:relative; z-index:20;">
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+</div>
+</section>
+
+<section class="page" style="background:linear-gradient(to top,#000,#2b0018,#000)">
+<div class="card">
+<h2 class="glow" style="font-size:clamp(42px,7vw,70px); color:#ff77aa;">For You ✨</h2>
+
+<p style="font-size:clamp(20px,2.8vw,30px); line-height:1.8; color:#ddd; margin-top:40px;">
+I don’t know what the future holds.
+But I do know that meeting you became one of the best things that happened to me this year.
+</p>
+
+<p class="glow" style="font-size:clamp(28px,4vw,45px); color:#ff99cc; margin-top:50px;">
+“Thank you for becoming my peace when my heart was tired.”
+</p>
+
+<div class="glow" style="font-size:clamp(28px,5vw,60px); margin-top:50px; line-height:1.8;">
+Gf banegi kya pagal? Sidha pucha chal 😭❤️
+<br><br>
+I Like You... aur haa, I Love You 🥹🌹
+<br><br>
+Okay fine... in English too 😭✨
+<br>
+Will you be more than just my friend? ❤️
+</div>
+
+<div style="margin-top:60px; display:flex; gap:30px; justify-content:center; flex-wrap:wrap;">
+<button class="yes-btn" onclick="heartRain()">YES ❤️</button>
+<button class="no-btn">NO 😭</button>
+</div>
+
+<p style="margin-top:60px; color:#999; font-size:22px;">
+Made with feelings, courage, and a little bit of madness by Shubham ❤️
+</p>
+</div>
+<div style="margin-top:40px; position:relative; z-index:20;">
+<button class="next-btn" onclick="nextPage()">Next ➜</button>
+</div>
+</section>
+
+</body>
+</html>
